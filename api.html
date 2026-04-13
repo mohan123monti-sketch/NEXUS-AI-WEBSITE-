@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Reference — Nexus AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="navbar">
+      <a href="index.html" class="logo">Nexus AI</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="platform.html">Platform</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="safety.html">Safety</a></li>
+        <li><a href="company.html">Company</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-buttons">
+        <a href="http://localhost:5173" class="btn-signin">Sign In</a>
+        <a href="contact.html" class="btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="container text-center">
+      <h1>API Reference</h1>
+      <p>Complete API documentation for Nexus AI platform integration.</p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content-wrapper">
+    <div class="content-section">
+      <h2>Base URL</h2>
+      <p><code
+          style="background: rgba(255,255,255,0.1); padding: 0.2rem 0.5rem; border-radius: 4px;">https://api.nexusai.com/v1</code>
+      </p>
+    </div>
+
+    <div class="content-section">
+      <h2>Authentication</h2>
+      <p>All API requests require authentication using an API key. Include your API key in the Authorization header:</p>
+      <p><code
+          style="background: rgba(255,255,255,0.1); padding: 0.5rem; border-radius: 4px; display: block;">Authorization: Bearer YOUR_API_KEY</code>
+      </p>
+    </div>
+
+    <div class="content-section">
+      <h2>Core Endpoints</h2>
+      <div style="margin-top: 2rem;">
+        <div
+          style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <h4>POST /completions</h4>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">Create a text completion based on a prompt.</p>
+          <p><strong>Parameters:</strong> model, prompt, max_tokens, temperature, top_p</p>
+        </div>
+
+        <div
+          style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <h4>POST /chat/completions</h4>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">Chat-style completions with conversation history.</p>
+          <p><strong>Parameters:</strong> model, messages, max_tokens, temperature, top_p</p>
+        </div>
+
+        <div
+          style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <h4>POST /embeddings</h4>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">Create vector embeddings for text inputs.</p>
+          <p><strong>Parameters:</strong> model, input, encoding_format</p>
+        </div>
+
+        <div
+          style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <h4>POST /fine-tunes</h4>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">Create a fine-tuned model from training data.</p>
+          <p><strong>Parameters:</strong> model, training_file, validation_file, epochs, learning_rate</p>
+        </div>
+
+        <div
+          style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+          <h4>GET /models</h4>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">List all available models.</p>
+          <p><strong>Returns:</strong> Array of available model objects</p>
+        </div>
+
+        <div
+          style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px;">
+          <h4>GET /models/{model_id}</h4>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">Retrieve details about a specific model.</p>
+          <p><strong>Returns:</strong> Model object with metadata and capabilities</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-section">
+      <h2>Response Format</h2>
+      <p>All API responses are returned in JSON format. Successful requests return a 200 status code with response data.
+        Errors return appropriate HTTP status codes (4xx for client errors, 5xx for server errors) with error details.
+      </p>
+    </div>
+
+    <div class="content-section">
+      <h2>Rate Limiting</h2>
+      <p>API requests are rate limited based on your plan:</p>
+      <ul>
+        <li><strong>Starter:</strong> 100 requests/minute, 1M requests/month</li>
+        <li><strong>Professional:</strong> 1000 requests/minute, 50M requests/month</li>
+        <li><strong>Enterprise:</strong> Custom limits based on agreement</li>
+      </ul>
+    </div>
+
+    <div class="content-section">
+      <h2>Error Handling</h2>
+      <p>Errors include an error code and message. Common error codes:</p>
+      <ul>
+        <li><strong>401:</strong> Unauthorized - Invalid or missing API key</li>
+        <li><strong>429:</strong> Too Many Requests - Rate limit exceeded</li>
+        <li><strong>500:</strong> Internal Server Error - Temporary service issue</li>
+        <li><strong>503:</strong> Service Unavailable - Maintenance or high load</li>
+      </ul>
+    </div>
+
+    <div class="content-section"
+      style="text-align: center; border-top: 1px solid var(--border-color); padding-top: 3rem;">
+      <h2>Need More Details?</h2>
+      <p>For comprehensive API documentation, examples, and SDKs, visit the <a href="docs.html">documentation</a> or <a
+          href="contact.html">contact support</a>.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="platform.html">Platform</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="safety.html">Safety</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="company.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="compliance.html">Compliance</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="api.html">API Reference</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Nexus AI. All rights reserved.</p>
+      <div>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
