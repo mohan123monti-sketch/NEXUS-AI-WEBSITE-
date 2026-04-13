@@ -171,6 +171,13 @@ The website is production-ready and can be deployed to any static hosting:
 - **Traditional Hosting**: Upload files via FTP
 - **Cloud Services**: AWS S3, Azure Static Web Apps, Google Cloud Storage
 
+### GitHub Pages Deployment
+This repository includes a GitHub Actions workflow that deploys the site from the `main` branch.
+
+1. Push changes to `main`.
+2. In GitHub, open the repository settings and set Pages to use GitHub Actions if needed.
+3. The workflow publishes the site from the repository root, so `index.html` is served as the home page.
+
 ### File Structure
 ```
 nexus-ai-website/
